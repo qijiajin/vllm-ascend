@@ -177,14 +177,6 @@ def dispatch_qsa_attention(
     # Every Decode row and each Prefill chunk starting at/above the logical-KV
     # limit uses GBSA. Coalesce consecutive rows without gathering/copying K/V or
     # changing the original request IDs used to address block tables and lengths.
-    gbsa_attention = qsa_gbsa_attention
-    if request_plan.gbsa_spans and os.environ.get("VLLM_ASCEND_QSA_A6_GBSA") == "1":
-        from vllm.logger import logger
-
-        from vllm_ascend.ops.triton.qwen4_exp.gbsa_a6 import qsa_a6_gbsa
-
-        logger.info_once("QSA Prefill uses the A6 Triton GBSA backend for GBSA spans.")
-        gbsa_attention = qsa_a6_gbsa
     native_prefill = (
         os.environ.get("VLLM_ASCEND_QSA_A6_GBSA_NATIVE") == "1"
         or os.environ.get("VLLM_ASCEND_QSA_A6_GBSA_FORCE_PREFILL") == "1"
@@ -243,7 +235,7 @@ def dispatch_qsa_attention(
                 logger.info_once("QSA mixed-batch decode uses gathered selected-token GQA.")
                 selected_decode(*fallback)
             else:
-                timed_gbsa("fallback", end - start, request.kv_length, gbsa_attention, *fallback)
+                timed_gbsa("fallback", end - start, request.kv_length, qsa_gbsa_attention, *fallback)
         return output
 
     for start, end in request_plan.gbsa_spans:
@@ -263,12 +255,12 @@ def dispatch_qsa_attention(
             from .gbsa_a6_native import timed_gbsa
 
             timed_gbsa(
-                "triton" if gbsa_attention is not qsa_gbsa_attention else "default",
+                "default",
                 end - start,
                 None,
-                gbsa_attention,
+                qsa_gbsa_attention,
                 *args,
             )
         else:
-            gbsa_attention(*args)
+            qsa_gbsa_attention(*args)
     return output

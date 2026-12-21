@@ -30,7 +30,6 @@ metadata.
 - `VLLM_ASCEND_QSA_A6_GBSA_NATIVE=1` selects native Prefill for eligible GBSA spans.
 - `VLLM_ASCEND_QSA_A6_GBSA_FORCE_PREFILL=1` sends all Prefill chunks through native GBSA and rejects unsupported layouts.
 - `VLLM_ASCEND_QSA_A6_GBSA_NATIVE_DECODE=1` enables native Decode for graph replay and mixed batches.
-- `VLLM_ASCEND_QSA_A6_GBSA=1` selects the optional Triton implementation for eligible GBSA fallback spans. Leave it unset when testing native GBSA alone.
 - `VLLM_ASCEND_QSA_LI_CANN_METADATA=1` selects metadata from the CANN operator package when its LightningIndexerV2 build is used.
 
 On one idle A6 device, run `python examples/qwen38_a6_gbsa/verify_decode.py`.

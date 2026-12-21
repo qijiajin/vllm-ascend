@@ -24,7 +24,6 @@ def _load_source(filename, namespace):
 @pytest.fixture
 def implementation(monkeypatch):
     for flag in (
-        "VLLM_ASCEND_QSA_A6_GBSA",
         "VLLM_ASCEND_QSA_A6_GBSA_NATIVE",
         "VLLM_ASCEND_QSA_A6_GBSA_NATIVE_DECODE",
         "VLLM_ASCEND_QSA_A6_GBSA_FORCE_PREFILL",

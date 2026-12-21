@@ -1,0 +1,6 @@
+pr: 82
+entries:
+  - category: feature
+    text: Added opt-in Ascend C GBSA for Qwen3.8 Flash-Next Prefill and graph Decode on Ascend 960DT.
+  - category: bugfix
+    text: Aligned Qwen3.8 Flash-Next PLE sequence-parallel lookup and short-convolution input handling with the 0.32 release branch.
